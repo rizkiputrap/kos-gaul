@@ -12,18 +12,18 @@
         $user = auth()->user();
         $role = $user?->role->value ?? $user?->role;
     @endphp
-    <aside class="w-64 bg-emerald-900 text-white px-5 py-6">
-        <div class="mb-8">
+    <aside class="w-64 bg-emerald-900 text-white py-6">
+        <div class="mb-2 border-b-2 px-5 pb-5 border-emerald-500">
             <div class="text-xl font-semibold text-white">Kos Gaul</div>
             <div class="text-base text-emerald-100 mt-1">Sistem Manajemen Kos</div>
         </div>
-        <nav class="space-y-1 text-base">
+        <nav class="space-y-1 text-base px-5">
             <a href="{{ route('dashboard') }}" class="block px-3 py-2 rounded-md hover:bg-emerald-800">
                 Dashboard
             </a>
 
             @if($role === 'KASIR')
-                <div class="mt-4 text-base font-semibold text-emerald-200 uppercase tracking-wide">Operasional Kasir</div>
+                <div class="mt-2 text-base font-semibold text-emerald-200 uppercase tracking-wide">Operasional Kasir</div>
                 <a href="{{ route('bookings.index') }}" class="block px-3 py-2 rounded-md hover:bg-emerald-800">
                     Booking
                 </a>
@@ -31,7 +31,7 @@
                     Transaksi
                 </a>
             @elseif($role === 'ADMIN')
-                <div class="mt-4 text-base font-semibold text-emerald-200 uppercase tracking-wide">Master Data</div>
+                <div class="mt-2 text-base font-semibold text-emerald-200 uppercase tracking-wide">Master Data</div>
                 <a href="{{ route('room-types.index') }}" class="block px-3 py-2 rounded-md hover:bg-emerald-800">
                     Jenis Kamar
                 </a>
@@ -42,7 +42,7 @@
                     Pengguna
                 </a>
             @elseif($role === 'OWNER')
-                <div class="mt-4 text-base font-semibold text-emerald-200 uppercase tracking-wide">Monitoring</div>
+                <div class="mt-2 text-base font-semibold text-emerald-200 uppercase tracking-wide">Monitoring</div>
                 <a href="{{ route('rooms.index') }}" class="block px-3 py-2 rounded-md hover:bg-emerald-800">
                     Data Kamar
                 </a>
@@ -63,7 +63,7 @@
     </aside>
 
     <div class="flex-1 flex flex-col">
-        <header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between shadow-sm">
+        <header class="h-25 bg-white border-b border-slate-200 px-6 flex items-center justify-between shadow-sm">
             <div>
                 <h1 class="text-lg font-semibold text-slate-900">@yield('page-title', 'Dashboard')</h1>
                 <p class="text-base text-slate-500">@yield('page-subtitle')</p>

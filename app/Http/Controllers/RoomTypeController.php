@@ -29,12 +29,43 @@ class RoomTypeController extends Controller
 
     public function store(StoreRoomTypeRequest $request)
     {
+        $validated = $request->validate([
+            'nama_tipe' => ['required', 'string', 'max:255', 'unique:room_types,nama_tipe'],
+            'deskripsi' => ['nullable', 'string'],
+            'harga_harian' => ['nullable', 'numeric', 'min:0'],
+            'harga_mingguan' => ['nullable', 'numeric', 'min:0'],
+            'harga_bulanan' => ['nullable', 'numeric', 'min:0'],
+            'harga_tahunan' => ['nullable', 'numeric', 'min:0'],
+            'harga_tambahan_penghuni' => ['nullable', 'numeric', 'min:0'],
+        ]);
+
         $roomType = RoomType::create([
-            'nama_tipe' => $request->nama_tipe,
-            'deskripsi' => $request->deskripsi,
+            'nama_tipe' => $validated['nama_tipe'],
+            'deskripsi' => $validated['deskripsi'] ?? '',
             'aktif' => true,
             'created_at' => now(),
         ]);
+
+        // Save prices to room_type_prices table
+        $priceTypes = [
+            'HARIAN' => $validated['harga_harian'] ?? null,
+            'MINGGUAN' => $validated['harga_mingguan'] ?? null,
+            'BULANAN' => $validated['harga_bulanan'] ?? null,
+            'TAHUNAN' => $validated['harga_tahunan'] ?? null,
+        ];
+
+        $tambahan = (float) ($validated['harga_tambahan_penghuni'] ?? 0);
+
+        foreach ($priceTypes as $tipeSewa => $hargaDasar) {
+            if ($hargaDasar !== null && $hargaDasar !== '') {
+                RoomTypePrice::create([
+                    'id_room_types' => $roomType->id,
+                    'tipe_sewa' => $tipeSewa,
+                    'harga_dasar' => (float) $hargaDasar,
+                    'harga_tambahan_penghuni' => $tambahan,
+                ]);
+            }
+        }
 
         $this->activityLogger->log($request->user(), "Menambah jenis kamar: {$roomType->nama_tipe}");
 

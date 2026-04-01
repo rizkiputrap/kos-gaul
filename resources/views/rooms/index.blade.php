@@ -42,12 +42,12 @@
                             <span class="text-red-600">Tidak</span>
                         @endif
                     </td>
-                    <td class="px-3 py-2 align-top">
+                    <td class="px-3 py-2 align-top flex flex-row">
                         <a href="{{ route('rooms.show', $room) }}" class="text-emerald-700 hover:underline">Lihat</a>
-                        <span class="text-slate-300">|</span>
+                        <span class="text-slate-300">&emsp;|&emsp;</span>
                         <a href="{{ route('rooms.edit', $room) }}" class="text-emerald-700 hover:underline">Ubah</a>
                         @if(auth()->user()?->role->value === 'ADMIN')
-                            <span class="text-slate-300">|</span>
+                            <span class="text-slate-300">&emsp;|&emsp;</span>
                             <form action="{{ route('rooms.toggle-status', $room) }}" method="POST" class="inline">
                                 @csrf
                                 <button type="submit" class="text-emerald-700 hover:underline">

@@ -29,11 +29,11 @@
                     <td class="px-3 py-2 align-top">
                         {{ $trx->user?->nama }}
                     </td>
-                    <td class="px-3 py-2 align-top">
+                    <td class="px-3 py-2 align-top flex flex-row">
                         <a href="{{ route('transactions.show', $trx) }}" class="text-emerald-700 hover:underline">
                             Detail
                         </a>
-                        <span class="text-slate-300">|</span>
+                        <span class="text-slate-300">&emsp;|&emsp;</span>
                         <a href="{{ route('transactions.receipt', $trx) }}" class="text-emerald-700 hover:underline">
                             Struk
                         </a>
